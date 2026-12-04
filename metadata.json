@@ -1,0 +1,6 @@
+{
+  "name": "گنج استغفار — Tasbih & Golden Treasure",
+  "description": "ذکرشمار تعاملی استغفار با صندوق طلای زنده در پس‌زمینه، پشتیبانی ۵ زبانه (فارسی، عربی، اردو، ترکی، انگلیسی) و قرائت صوتی اذکار.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private authenticated user dhikr totals, active session progress, personal daily target, and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "User display name from Google profile."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "User avatar photo URL from Google profile."
+        },
+        "totalCount": {
+          "type": "number",
+          "description": "All-time cumulative dhikr count."
+        },
+        "tasbihCompleted": {
+          "type": "number",
+          "description": "Number of completed 100-dhikr tasbih rounds."
+        },
+        "currentCount": {
+          "type": "number",
+          "description": "Current count in the active round (0 to 100)."
+        },
+        "currentRound": {
+          "type": "number",
+          "description": "Current active round number (>= 1)."
+        },
+        "dailyTarget": {
+          "type": "number",
+          "description": "User personal daily dhikr goal (default 100)."
+        },
+        "dhikrId": {
+          "type": "string",
+          "enum": [
+            "astaghfirullah",
+            "astaghfirullah-rabi",
+            "subhanallah",
+            "alhamdulillah",
+            "allahu-akbar",
+            "ya-hayyu-ya-qayyum"
+          ],
+          "maxLength": 40,
+          "description": "Currently selected dhikr preset identifier."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["fa", "ar", "ur", "tr", "en"],
+          "maxLength": 5,
+          "description": "Selected UI language."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "photoURL",
+        "totalCount",
+        "tasbihCompleted",
+        "currentCount",
+        "currentRound",
+        "dailyTarget",
+        "dhikrId",
+        "language",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyDhikrLog": {
+      "title": "Daily Dhikr Log",
+      "description": "Per-day dhikr count record and breakdown by dhikr preset for the user's profile calendar.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the owner."
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10,
+          "description": "ISO local calendar date YYYY-MM-DD matching the document ID."
+        },
+        "total": {
+          "type": "number",
+          "description": "Total dhikrs recited on this date."
+        },
+        "dailyTarget": {
+          "type": "number",
+          "description": "Personal daily goal target recorded for this date."
+        },
+        "byDhikr": {
+          "type": "object",
+          "description": "Per-dhikr counts map keyed by allowed dhikr preset IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the daily log was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the daily log was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "date",
+        "total",
+        "dailyTarget",
+        "byDhikr",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores each authenticated user's dhikr totals, current session progress, and personal daily target."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": {
+        "$ref": "#/entities/DailyDhikrLog"
+      },
+      "description": "Stores daily dhikr activity logs keyed by YYYY-MM-DD for the user's profile dhikr calendar."
+    }
+  }
+}
