@@ -37,7 +37,7 @@ service cloud.firestore {
     }
 
     function isAllowedDhikrId(id) {
-      return id is string && id.size() <= 40 && id in ['astaghfirullah', 'astaghfirullah-rabi', 'subhanallah', 'alhamdulillah', 'allahu-akbar', 'ya-hayyu-ya-qayyum'];
+      return id is string && id.size() <= 40 && id in ['astaghfirullah', 'astaghfirullah-rabi', 'subhanallah', 'alhamdulillah', 'allahu-akbar', 'ya-hayyu-ya-qayyum', 'la-ilaha-illallah', 'salawat'];
     }
 
     function isAllowedLanguage(lang) {
@@ -100,13 +100,15 @@ service cloud.firestore {
 
     function isValidByDhikrMap(m) {
       return m is map &&
-        m.keys().hasOnly(['astaghfirullah', 'astaghfirullah-rabi', 'subhanallah', 'alhamdulillah', 'allahu-akbar', 'ya-hayyu-ya-qayyum']) &&
+        m.keys().hasOnly(['astaghfirullah', 'astaghfirullah-rabi', 'subhanallah', 'alhamdulillah', 'allahu-akbar', 'ya-hayyu-ya-qayyum', 'la-ilaha-illallah', 'salawat']) &&
         (!('astaghfirullah' in m) || isValidCount(m['astaghfirullah'], 1000000)) &&
         (!('astaghfirullah-rabi' in m) || isValidCount(m['astaghfirullah-rabi'], 1000000)) &&
         (!('subhanallah' in m) || isValidCount(m['subhanallah'], 1000000)) &&
         (!('alhamdulillah' in m) || isValidCount(m['alhamdulillah'], 1000000)) &&
         (!('allahu-akbar' in m) || isValidCount(m['allahu-akbar'], 1000000)) &&
-        (!('ya-hayyu-ya-qayyum' in m) || isValidCount(m['ya-hayyu-ya-qayyum'], 1000000));
+        (!('ya-hayyu-ya-qayyum' in m) || isValidCount(m['ya-hayyu-ya-qayyum'], 1000000)) &&
+        (!('la-ilaha-illallah' in m) || isValidCount(m['la-ilaha-illallah'], 1000000)) &&
+        (!('salawat' in m) || isValidCount(m['salawat'], 1000000));
     }
 
     function isValidDailyLog(data, userId, dateKey) {

@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import fs from 'fs';
+import http from 'http';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
@@ -19,6 +20,8 @@ const ALLOWED_DHIKRS: Record<string, string> = {
   alhamdulillah: 'الْحَمْدُ لِلَّهِ',
   'allahu-akbar': 'اللَّهُ أَكْبَرُ',
   'ya-hayyu-ya-qayyum': 'يَا حَيُّ يَا قَيُّومُ',
+  'la-ilaha-illallah': 'لَا إِلَٰهَ إِلَّا اللَّهُ',
+  salawat: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ',
 };
 
 // In-memory WAV audio cache per dhikrId so each dhikr is synthesized once
@@ -127,10 +130,17 @@ async function startServer() {
     }
   });
 
+  const httpServer = http.createServer(app);
+
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: false,
+        ws: { server: httpServer },
+        allowedHosts: true,
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -147,7 +157,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on http://0.0.0.0:${PORT}`);
   });
 }

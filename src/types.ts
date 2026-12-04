@@ -6,7 +6,9 @@ export type DhikrId =
   | 'subhanallah'
   | 'alhamdulillah'
   | 'allahu-akbar'
-  | 'ya-hayyu-ya-qayyum';
+  | 'ya-hayyu-ya-qayyum'
+  | 'la-ilaha-illallah'
+  | 'salawat';
 
 export interface DhikrPreset {
   id: DhikrId;
@@ -63,6 +65,8 @@ export const ALLOWED_DHIKR_IDS: DhikrId[] = [
   'alhamdulillah',
   'allahu-akbar',
   'ya-hayyu-ya-qayyum',
+  'la-ilaha-illallah',
+  'salawat',
 ];
 
 export const DAILY_TARGET_PRESETS = [33, 100, 300, 500, 1000] as const;
@@ -191,6 +195,48 @@ export const DHIKR_PRESETS: DhikrPreset[] = [
       ur: 'یا حی یا قیوم',
       tr: 'Yâ Hayyü Yâ Kayyûm',
       en: 'Ya Hayyu Ya Qayyum',
+    },
+    target: 100,
+  },
+  {
+    id: 'la-ilaha-illallah',
+    arabic: 'لَا إِلَٰهَ إِلَّا اللَّهُ',
+    transliteration: 'La ilaha illallah',
+    transliterationTr: 'Lâ ilâhe illallah',
+    meanings: {
+      fa: 'معبودی جز خدای یکتا نیست',
+      ar: 'لا معبود بحق إلا الله وحده',
+      ur: 'اللہ کے سوا کوئی معبود نہیں',
+      tr: 'Allah’tan başka ilah yoktur',
+      en: 'There is no deity worthy of worship except Allah',
+    },
+    shortName: {
+      fa: 'لا اله الا الله',
+      ar: 'لا إله إلا الله',
+      ur: 'لا الہ الا اللہ',
+      tr: 'Lâ ilâhe illallah',
+      en: 'La ilaha illallah',
+    },
+    target: 100,
+  },
+  {
+    id: 'salawat',
+    arabic: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ',
+    transliteration: 'Allahumma salli ala Muhammad wa aali Muhammad',
+    transliterationTr: 'Allahümme salli alâ Muhammedin ve âli Muhammed',
+    meanings: {
+      fa: 'خداوندا بر محمد و خاندان محمد درود فرست',
+      ar: 'اللهم بارك وصلِّ على محمد وآل محمد',
+      ur: 'اے اللہ! محمد اور آلِ محمد پر درود و سلام بھیج',
+      tr: 'Allah’ım, Muhammed’e ve Muhammed’in âline salât eyle',
+      en: 'O Allah, send blessings upon Muhammad and the family of Muhammad',
+    },
+    shortName: {
+      fa: 'صلوات',
+      ar: 'الصلاة على محمد وآله',
+      ur: 'درود و صلوات',
+      tr: 'Salavat',
+      en: 'Salawat',
     },
     target: 100,
   },

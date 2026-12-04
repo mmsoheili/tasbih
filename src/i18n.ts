@@ -9,11 +9,11 @@ export interface LanguageMeta {
 }
 
 export const LANGUAGES: LanguageMeta[] = [
+  { code: 'en', nativeName: 'English', shortCode: 'EN', dir: 'ltr', locale: 'en-US' },
   { code: 'fa', nativeName: 'فارسی', shortCode: 'فا', dir: 'rtl', locale: 'fa-IR' },
   { code: 'ar', nativeName: 'العربية', shortCode: 'عر', dir: 'rtl', locale: 'ar-SA' },
   { code: 'ur', nativeName: 'اردو', shortCode: 'اردو', dir: 'rtl', locale: 'ur-PK' },
   { code: 'tr', nativeName: 'Türkçe', shortCode: 'TR', dir: 'ltr', locale: 'tr-TR' },
-  { code: 'en', nativeName: 'English', shortCode: 'EN', dir: 'ltr', locale: 'en-US' },
 ];
 
 export function getLanguageMeta(lang: Language): LanguageMeta {

@@ -49,7 +49,9 @@
             "subhanallah",
             "alhamdulillah",
             "allahu-akbar",
-            "ya-hayyu-ya-qayyum"
+            "ya-hayyu-ya-qayyum",
+            "la-ilaha-illallah",
+            "salawat"
           ],
           "maxLength": 40,
           "description": "Currently selected dhikr preset identifier."
